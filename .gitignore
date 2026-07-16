@@ -29,3 +29,6 @@ next-env.d.ts
 /public/uploads/
 
 /lib/generated/prisma
+
+.vercel
+.env*
