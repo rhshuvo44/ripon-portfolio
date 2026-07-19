@@ -1,0 +1,9 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#0d1011"/>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#fbbf24" stroke-opacity="0.15" stroke-width="2"/>
+  <circle cx="200" cy="175" r="60" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <rect x="165" y="140" width="70" height="70" rx="4" fill="none" stroke="#fbbf24" stroke-width="3"/>
+  <text x="200" y="183" font-family="sans-serif" font-size="18" fill="#fbbf24" text-anchor="middle" font-weight="bold">WEB</text>
+  <text x="200" y="280" font-family="sans-serif" font-size="16" fill="#fbbf24" text-anchor="middle" font-weight="bold" letter-spacing="3">BASIS SEIP</text>
+  <text x="200" y="303" font-family="sans-serif" font-size="14" fill="#fbbf24" text-anchor="middle" font-weight="bold" letter-spacing="4">BITM</text>
+</svg>

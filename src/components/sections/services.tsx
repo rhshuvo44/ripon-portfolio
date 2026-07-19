@@ -37,7 +37,7 @@ export function Services() {
           </p>
         ) : (
           <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5" stagger={0.1}>
-            {(services ?? []).reverse().map((service) => {
+            {(services ?? []).map((service) => {
               const Icon = iconMap[service.icon] ?? LayoutGrid;
               return (
                 <motion.div

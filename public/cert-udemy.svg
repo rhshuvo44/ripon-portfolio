@@ -1,0 +1,11 @@
+<svg width="400" height="400" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" fill="#0d1011"/>
+  <circle cx="200" cy="200" r="140" fill="none" stroke="#0db7ed" stroke-opacity="0.15" stroke-width="2"/>
+  <circle cx="200" cy="175" r="60" fill="none" stroke="#0db7ed" stroke-width="3"/>
+  <rect x="175" y="150" width="22" height="45" rx="3" fill="#0db7ed" opacity="0.8"/>
+  <rect x="200" y="135" width="22" height="60" rx="3" fill="#0db7ed" opacity="0.95"/>
+  <rect x="225" y="155" width="22" height="40" rx="3" fill="#0db7ed" opacity="0.7"/>
+  <rect x="250" y="170" width="22" height="25" rx="3" fill="#0db7ed" opacity="0.5"/>
+  <path d="M155,195 L260,195 Q275,195 275,210 L275,220 Q275,230 260,230 L155,230 Q140,230 140,220 L140,210 Q140,195 155,195 Z" fill="none" stroke="#0db7ed" stroke-width="3"/>
+  <text x="200" y="300" font-family="sans-serif" font-size="15" fill="#0db7ed" text-anchor="middle" font-weight="bold" letter-spacing="3">DOCKER &amp; K8S</text>
+</svg>
