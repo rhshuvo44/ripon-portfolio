@@ -4,7 +4,6 @@ import * as React from "react";
 import { motion } from "framer-motion";
 import { Github, Linkedin, Mail, MapPin, Send, Twitter, CheckCircle2 } from "lucide-react";
 import { useProfile } from "@/hooks/use-data";
-import { api } from "@/lib/api-client";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
@@ -18,31 +17,11 @@ const socialIcons: Record<string, React.ComponentType<{ className?: string }>> =
   twitter: Twitter,
 };
 
+const FORMSPREE_URL = "https://formspree.io/f/mqerqvkk";
+
 export function Contact() {
   const { data: profile } = useProfile();
   const [submitted, setSubmitted] = React.useState(false);
-  const [error, setError] = React.useState("");
-
-  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setError("");
-    const form = e.currentTarget;
-    const data = new FormData(form);
-
-    try {
-      await api.post("/messages", {
-        name: data.get("name"),
-        email: data.get("email"),
-        subject: data.get("subject"),
-        message: data.get("message"),
-      });
-      setSubmitted(true);
-      form.reset();
-      setTimeout(() => setSubmitted(false), 5000);
-    } catch {
-      setError("Failed to send. Please try again.");
-    }
-  }
 
   return (
     <section id="contact" className="relative py-28 md:py-36 bg-muted/30">
@@ -123,7 +102,12 @@ export function Contact() {
 
           <Reveal direction="right">
             <form
-              onSubmit={handleSubmit}
+              action={FORMSPREE_URL}
+              method="POST"
+              onSubmit={() => {
+                setSubmitted(true);
+                setTimeout(() => setSubmitted(false), 5000);
+              }}
               className="rounded-2xl border border-border bg-card/50 p-7 md:p-9 space-y-6"
             >
               <div className="grid sm:grid-cols-2 gap-6">
@@ -144,10 +128,6 @@ export function Contact() {
                 <Label htmlFor="message">Message *</Label>
                 <Textarea id="message" name="message" placeholder="Tell me about your project..." required />
               </div>
-
-              {error && (
-                <p className="text-sm text-red-500 font-mono">{error}</p>
-              )}
 
               <Button type="submit" size="lg" className="rounded-full w-full sm:w-auto">
                 {submitted ? (

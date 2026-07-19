@@ -5,7 +5,6 @@ import { useServices } from "@/hooks/use-data";
 import { SectionHeader } from "@/components/shared/section-header";
 import { StaggerGroup, staggerItem } from "@/components/shared/reveal";
 import { motion } from "framer-motion";
-import { Skeleton } from "@/components/shared/skeleton";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   layout: LayoutGrid,
@@ -16,7 +15,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export function Services() {
-  const { data: services, isLoading } = useServices();
+  const { data: services } = useServices();
 
   return (
     <section id="services" className="relative py-28 md:py-36">
@@ -32,13 +31,7 @@ export function Services() {
           description="From interface to infrastructure — I cover the full development spectrum and the connective tissue in between."
         />
 
-        {isLoading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-56 rounded-2xl" />
-            ))}
-          </div>
-        ) : (services ?? []).length === 0 ? (
+        {(services ?? []).length === 0 ? (
           <p className="text-center text-muted-foreground py-16 font-mono text-sm">
             No services listed yet.
           </p>

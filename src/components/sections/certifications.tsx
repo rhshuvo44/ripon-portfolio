@@ -6,10 +6,9 @@ import { ExternalLink } from "lucide-react";
 import { useCertifications } from "@/hooks/use-data";
 import { SectionHeader } from "@/components/shared/section-header";
 import { StaggerGroup, staggerItem } from "@/components/shared/reveal";
-import { Skeleton } from "@/components/shared/skeleton";
 
 export function Certifications() {
-  const { data: certifications, isLoading } = useCertifications();
+  const { data: certifications } = useCertifications();
 
   return (
     <section className="relative py-28 md:py-36 bg-muted/30">
@@ -24,13 +23,7 @@ export function Certifications() {
           }
         />
 
-        {isLoading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="h-72 rounded-2xl" />
-            ))}
-          </div>
-        ) : (certifications ?? []).length === 0 ? (
+        {(certifications ?? []).length === 0 ? (
           <p className="text-center text-muted-foreground py-16 font-mono text-sm">
             No certifications yet.
           </p>

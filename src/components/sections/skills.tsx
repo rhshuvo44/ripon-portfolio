@@ -5,11 +5,10 @@ import { motion } from "framer-motion";
 import { useSkills, useSkillCategories } from "@/hooks/use-data";
 import { SectionHeader } from "@/components/shared/section-header";
 import { SkillCard } from "@/components/shared/skill-card";
-import { Skeleton } from "@/components/shared/skeleton";
 import { cn } from "@/lib/utils";
 
 export function Skills() {
-  const { data: skills, isLoading } = useSkills();
+  const { data: skills } = useSkills();
   const { data: apiCategories } = useSkillCategories();
 
   const [active, setActive] = React.useState<string>("All");
@@ -60,13 +59,7 @@ export function Skills() {
           </div>
         )}
 
-        {isLoading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-32 rounded-2xl" />
-            ))}
-          </div>
-        ) : filtered.length === 0 ? (
+        {filtered.length === 0 ? (
           <p className="text-center text-muted-foreground py-16 font-mono text-sm">
             No skills found.
           </p>

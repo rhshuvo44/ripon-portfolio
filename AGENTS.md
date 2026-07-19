@@ -1,85 +1,78 @@
-# AGENTS.md — Portfolio (Next.js 15 + CMS)
+# AGENTS.md — Portfolio (Static Next.js Site)
 
 ## Commands
 
-| Command             | Action                               |
-| ------------------- | ------------------------------------ |
-| `npm run dev`       | Dev server at `http://ripon.dev.cv/` |
-| `npm run build`     | Production build                     |
-| `npm run start`     | Start production server              |
-| `npm run lint`      | `next lint` (Next + ESLint)          |
-| `npx tsc --noEmit`  | TypeScript type-check                |
-| `npx prisma generate` | Regenerate Prisma Client           |
-| `npx prisma db push`  | Push Prisma schema to MongoDB       |
-| `npx prisma studio`   | Open Prisma Studio (GUI DB browser) |
-| `npm run db:seed`     | Seed database from `data/*.ts`      |
+| Command         | Action                         |
+| --------------- | ------------------------------ |
+| `npm run dev`   | Dev server at `http://localhost:3000` |
+| `npm run build` | Build static site to `out/`    |
+| `npm run serve` | Preview build via `npx serve out` |
+| `npm run lint`  | `next lint` (Next + ESLint)    |
 
-## Deployment (Vercel)
+## Deployment (GitHub Pages + Custom Domain)
 
-### Prerequisites (set once)
+The site is a fully static Next.js export (`output: "export"`). It auto-deploys to GitHub Pages on every push to `main` via `.github/workflows/deploy.yml`.
 
-1. Push repo to GitHub.
-2. Import project on [vercel.com/new](https://vercel.com/new).
-3. Add these **Environment Variables** in Vercel dashboard (Settings → Environment Variables):
+### Custom domain — `ripon.dev.cv`
 
-| Variable | Value |
-|---|---|
-| `DATABASE_URL` | MongoDB connection string |
-| `AUTH_SECRET` | JWT secret |
-| `AUTH_URL` | `https://<your-domain>` (production URL) |
-| `CLOUDINARY_CLOUD_NAME` | Cloudinary name |
-| `CLOUDINARY_API_KEY` | Cloudinary API key |
-| `CLOUDINARY_API_SECRET` | Cloudinary API secret |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASS` / `SMTP_FROM` | SMTP config |
+The `public/CNAME` file tells GitHub Pages which domain to serve. If you change domains, update that file.
 
-4. Run `npm run db:seed` **once** after deploy to create the admin account and seed data (via Vercel CLI or a one-off deployment).
+### Prerequisites (one-time)
 
-### GitHub Secrets (for CI/CD workflow)
+1. **GitHub repo**: Go to Settings → Pages → Source → select **GitHub Actions**
+2. **Custom domain**: In the same Settings → Pages page, enter your domain under "Custom domain" and click Save (GitHub will verify DNS)
+3. **GitHub Pages must be enabled** on the repo
 
-Add these to GitHub repo → Settings → Secrets and variables → Actions:
+### DNS setup (at your domain registrar)
 
-| Secret | Source |
-|---|---|
-| `VERCEL_TOKEN` | Vercel Account → Settings → Tokens → Create |
-| `VERCEL_ORG_ID` | Vercel dashboard → project → Settings → General → Project ID (the `team_` part) |
-| `VERCEL_PROJECT_ID` | Vercel dashboard → project → Settings → General → Project ID |
+Create these DNS records pointed at GitHub Pages:
 
-The workflow at `.github/workflows/deploy.yml` auto-deploys `main` on every push.
+| Type  | Name              | Target                                    |
+| ----- | ----------------- | ----------------------------------------- |
+| CNAME | `ripon.dev.cv`    | `your-username.github.io`                 |
+| A     | `ripon.dev.cv`    | `185.199.108.153`                         |
+| A     | `ripon.dev.cv`    | `185.199.109.153`                         |
+| A     | `ripon.dev.cv`    | `185.199.110.153`                         |
+| A     | `ripon.dev.cv`    | `185.199.111.153`                         |
 
-### Custom Domain
+> The apex domain needs **A records** (the 4 IPs above). A subdomain like `www.ripon.dev.cv` needs a **CNAME** record pointing to `<username>.github.io`. If your domain registrar supports it, an **ALIAS** or **ANAME** record can replace the 4 A records.
 
-1. In Vercel dashboard → project → Domains → add your domain.
-2. At your DNS registrar, add the records Vercel provides (usually a `CNAME` to `cname.vercel-dns.com`).
-3. SSL auto-provisions — no manual setup needed.
+Once DNS propagates (5 min–48 hrs), GitHub verifies the domain and enables HTTPS automatically.
+
+### Other hosts (Vercel / Netlify / any static server)
+
+- **Vercel**: `vercel --prod` (auto-detects static export)
+- **Netlify**: Drag `out/` to Netlify or set build command `npm run build` + publish dir `out`
+- **Any static server**: `npx serve out`
+
+No environment variables, database, or server runtime required.
 
 ## Architecture
 
-- **Hybrid app** — static homepage + dynamic API routes + admin dashboard.
-- **Database**: MongoDB via Prisma ORM (`prisma/schema.prisma`).
-- **API routes** under `/api/*` using Next.js Route Handlers. JWT auth for mutating endpoints.
-- **Admin dashboard** at `/admin/*` — login-protected CRUD for all content.
-- **Single-page SPA** on `/` — `app/page.tsx` assembles Navbar → Hero → About → Skills → Experience → Projects → Services → Certifications → Testimonials → Contact → Footer.
-- **Nav links** are `#id` hash anchors for smooth scrolling.
+- **Static site** — exported HTML/CSS/JS, no server runtime.
+- **Data** — all content is hardcoded in `src/data/*.ts`, consumed via hooks in `src/hooks/use-data.ts`.
+- **Sections** — single-page portfolio at `/` (app/page.tsx): Navbar → Hero → About → Skills → Experience → Projects → Services → Certifications → Testimonials → Contact → Footer.
+- **Contact form** — uses [Formspree](https://formspree.io). Set your form ID in `src/components/sections/contact.tsx` (replace `YOUR_FORMSPREE_ID`).
 
 ## Content model
 
-Data lives in MongoDB, seeded from `data/*.ts` files. The `data/*.ts` files serve as seed source only.
+Content lives in `src/data/*.ts`. Edit these files to change portfolio content:
 
-All section components now fetch data via hooks from `hooks/use-data.ts` (wraps `/api/*` endpoints).
-
-Admin CRUD at `/admin/*` for all content types: profile, skills, services, projects, experience, education, certifications, testimonials.
-
-Messages from the contact form are stored in DB and viewable at `/admin/messages`.
-
-## Auth
-
-- Single admin account, seeded via `npm run db:seed`.
-- Login at `/admin/login` — credentials: `rhshuvo44@gmail.com` / `admin123` (change in production).
-- JWT stored in `localStorage`, sent via `Authorization: Bearer` header.
+| File                     | Content               |
+| ------------------------ | --------------------- |
+| `src/data/profile.ts`    | Name, bio, socials    |
+| `src/data/skills.ts`     | Skills & categories   |
+| `src/data/services.ts`   | Services offered      |
+| `src/data/projects.ts`   | Portfolio projects    |
+| `src/data/experience.ts` | Work experience       |
+| `src/data/education.ts`  | Education entries     |
+| `src/data/certifications.ts` | Certifications    |
+| `src/data/testimonials.ts` | Client testimonials |
+| `src/data/seo.ts`        | SEO metadata          |
 
 ## Code conventions
 
-- **`"use client"`** required in every interactive component (navbar, sections, admin pages, theme-provider, ui primitives).
+- **`"use client"`** required in every interactive component (navbar, sections, theme-provider, ui primitives).
 - **Path aliases** (via `tsconfig.json` `@/*`): `@/components`, `@/lib`, `@/hooks`, `@/types`, `@/data`.
 - **shadcn/ui** in `components/ui/` — `default` style, `neutral` base color, CSS variables for theming.
 - **Tailwind custom colors**: `signal-*` (green), `ink-*` (dark neutrals), `amber-*`.
@@ -87,16 +80,8 @@ Messages from the contact form are stored in DB and viewable at `/admin/messages
 - **Dark mode** via `next-themes`, defaults to dark, `className` strategy.
 - Utility `cn(...)` from `lib/utils.ts` wraps `clsx` + `tailwind-merge`.
 
-## Key files
+## Formspree Setup
 
-| File                             | Purpose                              |
-| -------------------------------- | ------------------------------------ |
-| `prisma/schema.prisma`           | Database schema (11 models)          |
-| `lib/prisma.ts`                  | Singleton Prisma client              |
-| `lib/auth.ts`                    | JWT sign/verify helpers              |
-| `lib/api-client.ts`              | Public API fetch wrapper             |
-| `lib/api-admin.ts`               | Authenticated API fetch wrapper      |
-| `lib/auth-context.tsx`           | Admin auth React context             |
-| `hooks/use-data.ts`              | Data fetching hooks for each entity  |
-| `lib/api-utils.ts`               | Response helpers (ok, created, etc.) |
-| `components/admin/crud-page.tsx` | Reusable admin CRUD table + form     |
+1. Sign up at [formspree.io](https://formspree.io)
+2. Create a new form — you'll get an endpoint like `https://formspree.io/f/xyzabc`
+3. Open `src/components/sections/contact.tsx` and replace `YOUR_FORMSPREE_ID` with your form ID

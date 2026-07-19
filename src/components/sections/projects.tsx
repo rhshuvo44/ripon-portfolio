@@ -10,16 +10,15 @@ import { useProfile } from "@/hooks/use-data";
 import { SectionHeader } from "@/components/shared/section-header";
 import { ProjectCard } from "@/components/shared/project-card";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/shared/skeleton";
 import { cn } from "@/lib/utils";
 
 export function Projects() {
-  const { data: projects, isLoading } = useProjects();
+  const { data: projects } = useProjects();
   const { data: apiFilters } = useProjectFilters();
   const { data: profile } = useProfile();
   const [filter, setFilter] = React.useState<ProjectFilter>("All");
 
-  const projectFilters = ["All", ...(apiFilters ?? [])] as ProjectFilter[];
+  const projectFilters = (apiFilters ?? []) as ProjectFilter[];
 
   const filtered =
     filter === "All"
@@ -79,13 +78,7 @@ export function Projects() {
           </div>
         )}
 
-        {isLoading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {Array.from({ length: 3 }).map((_, i) => (
-              <Skeleton key={i} className="h-96 rounded-2xl" />
-            ))}
-          </div>
-        ) : filtered.length === 0 ? (
+        {filtered.length === 0 ? (
           <p className="text-center text-muted-foreground py-20 font-mono text-sm">
             No projects found in this category yet.
           </p>

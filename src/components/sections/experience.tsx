@@ -4,10 +4,9 @@ import { motion } from "framer-motion";
 import { MapPin } from "lucide-react";
 import { useExperience } from "@/hooks/use-data";
 import { SectionHeader } from "@/components/shared/section-header";
-import { Skeleton } from "@/components/shared/skeleton";
 
 export function Experience() {
-  const { data: experience, isLoading } = useExperience();
+  const { data: experience } = useExperience();
 
   return (
     <section id="experience" className="relative py-28 md:py-36">
@@ -22,19 +21,7 @@ export function Experience() {
           }
         />
 
-        {isLoading ? (
-          <div className="space-y-14 max-w-3xl">
-            {Array.from({ length: 2 }).map((_, i) => (
-              <div key={i} className="relative pl-10">
-                <Skeleton className="h-8 w-64 mb-2" />
-                <Skeleton className="h-5 w-48 mb-5" />
-                <Skeleton className="h-4 w-full mb-2" />
-                <Skeleton className="h-4 w-11/12 mb-2" />
-                <Skeleton className="h-4 w-4/5" />
-              </div>
-            ))}
-          </div>
-        ) : (experience ?? []).length === 0 ? (
+        {(experience ?? []).length === 0 ? (
           <p className="text-center text-muted-foreground py-16 font-mono text-sm">
             No experience entries yet.
           </p>

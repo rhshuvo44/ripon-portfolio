@@ -1,11 +1,10 @@
 "use client";
 
 import { Code2, Database, Layers, Server, Globe } from "lucide-react";
-import { useProfile, useEducation, useSiteSettings } from "@/hooks/use-data";
+import { useProfile, useEducation } from "@/hooks/use-data";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Reveal, StaggerGroup, staggerItem } from "@/components/shared/reveal";
 import { motion } from "framer-motion";
-import { Skeleton } from "@/components/shared/skeleton";
 
 const fallbackIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   Server, Layers, Database, Code2, Globe,
@@ -35,29 +34,10 @@ const defaultPillars = [
 ];
 
 export function About() {
-  const { data: profile, isLoading: profileLoading } = useProfile();
-  const { data: education, isLoading: eduLoading } = useEducation();
-  const { data: settings } = useSiteSettings(["about_pillars"]);
+  const { data: profile } = useProfile();
+  const { data: education } = useEducation();
 
-  const pillars = (settings?.about_pillars as typeof defaultPillars) ?? defaultPillars;
-
-  if (profileLoading || !profile) {
-    return (
-      <section id="about" className="relative py-28 md:py-36">
-        <div className="container-px mx-auto max-w-7xl">
-          <Skeleton className="h-10 w-64 mb-14 md:mb-20" />
-          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-16">
-            <div className="space-y-5">
-              <Skeleton className="h-6 w-full" />
-              <Skeleton className="h-6 w-11/12" />
-              <Skeleton className="h-6 w-4/5" />
-            </div>
-            <Skeleton className="h-80 rounded-2xl" />
-          </div>
-        </div>
-      </section>
-    );
-  }
+  const pillars = defaultPillars;
 
   const personalInfo = [
     { label: "Location", value: profile.location },
@@ -143,9 +123,9 @@ export function About() {
             <Reveal direction="left" delay={0.1}>
               <div className="rounded-2xl border border-border bg-card/50 p-7">
                 <h3 className="section-label mb-6">Education</h3>
-                {(eduLoading ? [] : education ?? []).length > 0 ? (
+                {education.length > 0 ? (
                   <div className="space-y-6">
-                    {(eduLoading ? [] : education ?? []).map((edu) => (
+                    {education.map((edu) => (
                       <div key={edu.id} className="relative pl-6 border-l-2 border-signal-500/30">
                         <span className="absolute -left-[5px] top-1 h-2 w-2 rounded-full bg-signal-500" />
                         <p className="font-display text-base leading-snug">{edu.degree}</p>

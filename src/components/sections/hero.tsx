@@ -4,10 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Twitter } from "lucide-react";
-import { useProfile, useSkills, useSiteSettings } from "@/hooks/use-data";
+import { useProfile, useSkills } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { GridBackdrop } from "@/components/shared/grid-backdrop";
-import { Skeleton } from "@/components/shared/skeleton";
 
 const socialIcons: Record<string, React.ComponentType<{ className?: string }>> = {
   github: Github,
@@ -16,31 +15,11 @@ const socialIcons: Record<string, React.ComponentType<{ className?: string }>> =
 };
 
 export function Hero() {
-  const { data: profile, isLoading } = useProfile();
+  const { data: profile } = useProfile();
   const { data: skills } = useSkills();
-  const { data: settings } = useSiteSettings(["core_technologies"]);
 
-  const coreTechnologies = (settings?.core_technologies as string[]) ??
+  const coreTechnologies =
     (skills ?? [])?.map((s) => s.name)?.slice(0, 11);
-
-  if (isLoading || !profile) {
-    return (
-      <section id="home" className="relative min-h-[100vh] flex flex-col justify-center pt-32 pb-16 overflow-hidden">
-        <GridBackdrop />
-        <div className="container-px mx-auto max-w-7xl w-full">
-          <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-center">
-            <div>
-              <Skeleton className="h-10 w-56 rounded-full mb-8" />
-              <Skeleton className="h-20 w-full max-w-xl mb-4" />
-              <Skeleton className="h-6 w-full max-w-md mb-10" />
-              <Skeleton className="h-14 w-80 rounded-full" />
-            </div>
-            <Skeleton className="aspect-[4/5] rounded-[2rem] max-w-sm lg:max-w-md mx-auto w-full" />
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section

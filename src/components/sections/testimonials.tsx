@@ -6,13 +6,12 @@ import { Autoplay, Pagination } from "swiper/modules";
 import { Quote, Star } from "lucide-react";
 import { useTestimonials } from "@/hooks/use-data";
 import { SectionHeader } from "@/components/shared/section-header";
-import { Skeleton } from "@/components/shared/skeleton";
 
 import "swiper/css";
 import "swiper/css/pagination";
 
 export function Testimonials() {
-  const { data: testimonials, isLoading } = useTestimonials();
+  const { data: testimonials } = useTestimonials();
 
   return (
     <section className="relative py-28 md:py-36 overflow-hidden">
@@ -28,11 +27,7 @@ export function Testimonials() {
         />
       </div>
 
-      {isLoading ? (
-        <div className="container-px mx-auto max-w-5xl">
-          <Skeleton className="h-64 rounded-3xl" />
-        </div>
-      ) : (testimonials ?? []).length === 0 ? (
+      {(testimonials ?? []).length === 0 ? (
         <div className="container-px mx-auto max-w-5xl">
           <p className="text-center text-muted-foreground py-20 font-mono text-sm">
             No testimonials yet.
