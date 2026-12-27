@@ -36,7 +36,8 @@ export interface Profile {
 export interface Skill {
   id: string;
   name: string;
-  level: number;
+  level?: number;
+  summary?: string;
   category: SkillCategory;
   icon: string;
 }
