@@ -28,7 +28,7 @@ export const profile: Profile = {
     },
     {
       name: "Fiverr",
-      url: "https://www.fiverr.com/s/emdZwWj",
+      url: "https://www.fiverr.com/rhshuvo44",
       icon: "fiverr",
     },
     { name: "Twitter/X", url: "https://twitter.com/rhshuvo44", icon: "twitter" },
