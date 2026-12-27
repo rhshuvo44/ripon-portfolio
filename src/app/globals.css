@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --font-display: "Fraunces", serif;
+    --font-display: "Inter", system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, monospace;
     --font-sans: "Inter", system-ui, sans-serif;
   }
@@ -12,36 +12,36 @@
 
 @layer base {
   :root {
-    --background: 60 9% 98%;
-    --foreground: 200 20% 6%;
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
     --card: 0 0% 100%;
-    --card-foreground: 200 20% 6%;
-    --border: 200 10% 88%;
-    --input: 200 10% 88%;
-    --ring: 152 84% 46%;
-    --muted: 60 5% 94%;
-    --muted-foreground: 200 8% 40%;
-    --accent: 60 5% 94%;
-    --accent-foreground: 200 20% 6%;
-    --primary: 152 84% 46%;
-    --primary-foreground: 152 90% 6%;
-    --radius: 0.5rem;
+    --card-foreground: 222 47% 11%;
+    --border: 214 32% 91%;
+    --input: 213 27% 84%;
+    --ring: 221 83% 53%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 19% 35%;
+    --accent: 214 100% 97%;
+    --accent-foreground: 224 76% 48%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 195 18% 3%;
-    --foreground: 60 9% 96%;
-    --card: 195 16% 5%;
-    --card-foreground: 60 9% 96%;
-    --border: 195 12% 14%;
-    --input: 195 12% 14%;
-    --ring: 152 84% 46%;
-    --muted: 195 14% 8%;
-    --muted-foreground: 200 8% 60%;
-    --accent: 195 14% 9%;
-    --accent-foreground: 60 9% 96%;
-    --primary: 152 84% 46%;
-    --primary-foreground: 152 90% 6%;
+    --background: 222 48% 5%;
+    --foreground: 210 40% 96%;
+    --card: 222 45% 9%;
+    --card-foreground: 210 40% 96%;
+    --border: 222 37% 19%;
+    --input: 221 37% 23%;
+    --ring: 217 91% 60%;
+    --muted: 222 41% 13%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 222 41% 15%;
+    --accent-foreground: 213 94% 68%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
   }
 }
 
@@ -51,10 +51,25 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    overflow-x: clip;
   }
   body {
-    @apply bg-background text-foreground antialiased;
-    font-feature-settings: "ss01", "ss02";
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
@@ -64,35 +79,25 @@
   }
 
   .container-px {
-    @apply px-6 sm:px-10 lg:px-16;
-  }
-
-  .grain-overlay {
-    position: relative;
-  }
-  .grain-overlay::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: var(--tw-bg-noise);
-    opacity: 0.03;
-    pointer-events: none;
-    mix-blend-mode: overlay;
+    @apply px-5 sm:px-8 lg:px-12 xl:px-16;
   }
 
   .section-label {
-    @apply font-mono text-xs uppercase tracking-[0.25em] text-signal-500;
+    @apply font-mono text-xs font-medium uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400;
   }
 
+  /* Solid high-contrast accent style replacing legacy gradient keyword fill */
+  .accent-text,
   .gradient-text {
-    background: linear-gradient(120deg, #39f78c 0%, #10e070 45%, #f5b94d 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    @apply text-brand-600 dark:text-brand-400;
+  }
+
+  .surface-card {
+    @apply rounded-2xl border border-border bg-card shadow-surface dark:shadow-surface-dark;
   }
 
   .card-glow {
-    box-shadow: 0 0 0 1px hsl(var(--border)), 0 20px 60px -20px rgba(16, 224, 112, 0.08);
+    @apply border border-border shadow-surface dark:shadow-surface-dark;
   }
 
   .scrollbar-hide::-webkit-scrollbar {
@@ -112,15 +117,15 @@
   height: 6px;
 }
 .testimonial-swiper .swiper-pagination-bullet-active {
-  background: #10e070;
+  background: #3b82f6;
   opacity: 1;
-  width: 18px;
+  width: 20px;
   border-radius: 4px;
   transition: width 0.25s ease;
 }
 
 ::selection {
-  background: rgba(16, 224, 112, 0.25);
+  background: rgba(59, 130, 246, 0.28);
   color: inherit;
 }
 
