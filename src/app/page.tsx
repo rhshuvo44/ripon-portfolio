@@ -82,8 +82,9 @@ export default function Home() {
           }),
         }}
       />
+      <div id="top" />
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <Skills />
