@@ -9,8 +9,9 @@ export const profile: Profile = {
     "I Build Modern Web Applications That Help Businesses Grow.",
   bio: "I help startups, agencies, and businesses build fast, scalable websites, e-commerce platforms, and custom web applications using Next.js and modern technologies.",
   longBio: [
-    "I'm Ripon Hossain Shuvo, a Full Stack Developer with a focus on building robust, scalable systems. My work lives at the intersection of clean architecture and real-world performance requirements.",
-    "From designing normalized database schemas to containerizing microservices with Docker, I care about the foundations that make software reliable at scale. I build backends that don't buckle under load and frontends that are as fast as they are clean.",
+    "I'm Ripon Hossain Shuvo, a Full Stack Next.js Developer based in Dhaka, Bangladesh, working with startups, agencies, and businesses remotely.",
+    "I focus on building reliable, maintainable web applications from database schema to user interface — combining React.js, Next.js, and TypeScript on the frontend with Node.js, Express.js, PostgreSQL, MongoDB, Prisma, and well-structured REST APIs on the backend.",
+    "Whether launching a new e-commerce store, shipping a business website, or fixing performance and reliability issues in an existing codebase, I prioritize clean architecture, clear communication, and practical outcomes over unnecessary complexity.",
   ],
   email: "rhshuvo44@gmail.com",
   phone: "+880 1777 361861",
