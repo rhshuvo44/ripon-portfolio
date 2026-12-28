@@ -1,14 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUp, Github, Linkedin, Mail, MapPin, Twitter } from "lucide-react";
+import { ArrowUp, Mail, MapPin } from "lucide-react";
 import { useProfile } from "@/hooks/use-data";
-
-const socialIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  github: Github,
-  linkedin: Linkedin,
-  twitter: Twitter,
-};
+import { socialIconMap } from "@/lib/social-icons";
 
 const navLinks = [
   { name: "About", href: "/#about" },
@@ -108,7 +103,7 @@ export function Footer() {
                 </li>
               )}
               {profile?.socials?.map((social) => {
-                const Icon = socialIcons[social.icon];
+                const Icon = socialIconMap[social.icon];
                 return (
                   <li key={social.name}>
                     <a

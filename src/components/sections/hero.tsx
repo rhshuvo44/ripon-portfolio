@@ -2,193 +2,163 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, Download, Github, Linkedin, Twitter } from "lucide-react";
-import { useProfile, useSkills } from "@/hooks/use-data";
+import { ArrowRight, Download, MapPin } from "lucide-react";
+import { useProfile } from "@/hooks/use-data";
 import { Button } from "@/components/ui/button";
 import { GridBackdrop } from "@/components/shared/grid-backdrop";
+import { socialIconMap } from "@/lib/social-icons";
 
-const socialIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  github: Github,
-  linkedin: Linkedin,
-  twitter: Twitter,
-};
+const heroTechnologies = [
+  "Next.js",
+  "React.js",
+  "TypeScript",
+  "JavaScript",
+  "Node.js",
+  "Express.js",
+  "PostgreSQL",
+  "MongoDB",
+  "Prisma",
+] as const;
+
+const heroSocialOrder = ["github", "linkedin", "fiverr"] as const;
 
 export function Hero() {
   const { data: profile } = useProfile();
-  const { data: skills } = useSkills();
 
-  const coreTechnologies =
-    (skills ?? [])?.map((s) => s.name)?.slice(0, 11);
+  const heroSocials = heroSocialOrder
+    .map((key) => profile.socials.find((s) => s.icon === key))
+    .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   return (
     <section
       id="home"
-      className="relative min-h-[100vh] flex flex-col justify-center pt-32 pb-16 overflow-hidden"
+      aria-labelledby="hero-heading"
+      className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 overflow-hidden"
     >
       <GridBackdrop />
 
-      <div className="container-px mx-auto max-w-7xl w-full">
-        <div className="grid lg:grid-cols-[1.1fr_0.9fr] gap-16 items-center">
-          <div>
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2.5 rounded-full border border-border bg-card/60 px-4 py-2 mb-8"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full rounded-full bg-signal-500 animate-pulse-ring" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-signal-500" />
+      <div className="container-px mx-auto max-w-7xl">
+        <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16">
+          <div className="max-w-2xl">
+            <div className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+              <span className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-brand-600 dark:text-brand-400">
+                {profile.designation}
               </span>
-              <span className="font-mono text-xs text-muted-foreground tracking-wide">
-                {profile.availability} · {new Date().getFullYear()}
+              <span className="hidden sm:inline text-border" aria-hidden="true">
+                |
               </span>
-            </motion.div>
+              <span className="inline-flex items-center gap-2 text-xs font-medium text-muted-foreground">
+                <span
+                  className="h-2 w-2 rounded-full bg-emerald-500"
+                  aria-hidden="true"
+                />
+                {profile.availability}
+              </span>
+            </div>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-display text-5xl sm:text-6xl md:text-7xl leading-[1.02] tracking-tight"
+            <h1
+              id="hero-heading"
+              className="text-4xl font-semibold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.5rem] text-balance"
             >
-              Hi, I&apos;m{" "}
-              <span className="block sm:inline gradient-text">
-                {profile.firstName}
-              </span>{" "}
-              <span className="block">{profile.lastName}.</span>
-            </motion.h1>
+              I Build Modern Web Applications That Help Businesses Grow.
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.22 }}
-              className="mt-6 max-w-lg text-base sm:text-lg text-muted-foreground leading-relaxed"
-            >
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               {profile.bio}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.34 }}
-              className="mt-10 flex flex-wrap items-center gap-4"
-            >
-              <Button asChild size="lg" className="rounded-full">
-                <Link href="#projects">
-                  View Projects <ArrowUpRight className="h-4 w-4" />
+            <div className="mt-9 flex flex-wrap items-center gap-3.5">
+              <Button asChild size="lg">
+                <Link href="/#contact">
+                  Let&apos;s Discuss Your Project
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild variant="outline" size="lg" className="rounded-full">
-                <Link href="#contact">Get in Touch</Link>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/#projects">View My Work</Link>
               </Button>
-              <Button asChild variant="ghost" size="lg" className="rounded-full">
+              <Button asChild variant="ghost" size="lg">
                 <a href={profile.resumeUrl} download>
-                  Resume <Download className="h-4 w-4" />
+                  <Download className="h-4 w-4" />
+                  Resume
                 </a>
               </Button>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.5 }}
-              className="mt-12 flex items-center gap-5"
+            <div
+              className="mt-9 flex flex-wrap items-center gap-2.5"
+              aria-label="Professional profiles"
             >
-              {profile.socials?.map((social) => {
-                const Icon = socialIcons[social.icon];
+              {heroSocials.map((social) => {
+                const Icon = socialIconMap[social.icon];
                 return (
                   <a
                     key={social.name}
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={social.name}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:border-signal-500/50 hover:text-signal-500 hover:-translate-y-1"
+                    className="inline-flex items-center gap-2 rounded-lg border border-border bg-card/80 px-3.5 py-2 text-sm font-medium text-foreground transition-colors hover:border-brand-500/50 hover:text-brand-600 dark:hover:text-brand-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    {Icon && <Icon className="h-[18px] w-[18px]" />}
+                    {Icon && <Icon className="h-4 w-4 shrink-0" />}
+                    <span>{social.name}</span>
                   </a>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.92 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mx-auto w-full max-w-sm lg:max-w-md"
-          >
-            <div className="relative aspect-[4/5] rounded-[2rem] border border-border bg-gradient-to-br from-card to-muted overflow-hidden card-glow">
-              <Image
-                src={profile.avatarUrl}
-                alt={profile.name}
-                fill
-                priority
-                className="object-cover"
-                sizes="(max-width: 768px) 90vw, 420px"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink-950/40 via-transparent to-transparent" />
+          <div className="mx-auto w-full max-w-[360px] lg:mx-0 lg:ml-auto lg:max-w-[380px]">
+            <div className="surface-card overflow-hidden p-3">
+              <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-muted">
+                <Image
+                  src={profile.avatarUrl}
+                  alt={`Portrait of ${profile.name}, ${profile.designation}`}
+                  fill
+                  priority
+                  fetchPriority="high"
+                  className="object-cover object-top"
+                  sizes="(max-width: 640px) 90vw, 380px"
+                />
+              </div>
+              <div className="flex items-center justify-between gap-3 px-2 pt-4 pb-1">
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-foreground">
+                    {profile.name}
+                  </p>
+                  <p className="mt-0.5 flex items-center gap-1.5 text-xs text-muted-foreground">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-brand-600 dark:text-brand-400" />
+                    <span className="truncate">{profile.location} · Remote</span>
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-md bg-accent px-2.5 py-1 font-mono text-[11px] font-medium text-accent-foreground">
+                  {profile.responseTime.replace("Typical response ", "Reply ")}
+                </span>
+              </div>
             </div>
-
-            <motion.div
-              initial={{ opacity: 0, x: -20, y: 20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.7 }}
-              className="absolute -bottom-6 -left-6 rounded-2xl border border-border bg-card/95 backdrop-blur-xl px-5 py-4 shadow-xl hidden sm:block"
-            >
-              <p className="font-display text-3xl text-signal-500">
-                {profile.yearsExperience}+
-              </p>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground mt-1">
-                Years Experience
-              </p>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 20, y: -20 }}
-              animate={{ opacity: 1, x: 0, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-              className="absolute -top-6 -right-4 rounded-2xl border border-border bg-card/95 backdrop-blur-xl px-5 py-4 shadow-xl hidden sm:block"
-            >
-              <p className="font-display text-3xl text-foreground">
-                {profile.projectsCompleted}+
-              </p>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground mt-1">
-                Projects Shipped
-              </p>
-            </motion.div>
-          </motion.div>
+          </div>
         </div>
 
-        {coreTechnologies.length > 0 && (
-          <div className="mt-20 border-t border-border pt-8 overflow-hidden">
-            <div className="flex whitespace-nowrap animate-marquee gap-12">
-              {[...coreTechnologies, ...coreTechnologies].map((tech: string, i: number) => (
-                <span
-                  key={`${tech}-${i}`}
-                  className="font-mono text-sm text-muted-foreground/70 tracking-wide flex items-center gap-3"
+        <div className="mt-14 border-t border-border pt-7 lg:mt-16">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <p className="shrink-0 font-mono text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">
+              Core Technologies
+            </p>
+            <ul
+              className="flex flex-wrap gap-2"
+              aria-label="Core technologies"
+            >
+              {heroTechnologies.map((tech) => (
+                <li
+                  key={tech}
+                  className="rounded-md border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-foreground/90"
                 >
                   {tech}
-                  <span className="h-1 w-1 rounded-full bg-signal-500/50" />
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
-        )}
+        </div>
       </div>
-
-      <motion.a
-        href="#about"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.1 }}
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-muted-foreground hover:text-signal-500 transition-colors"
-        aria-label="Scroll to about section"
-      >
-        <span className="font-mono text-[11px] uppercase tracking-widest">Scroll</span>
-        <ArrowDown className="h-4 w-4 animate-bounce" />
-      </motion.a>
     </section>
   );
 }
