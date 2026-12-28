@@ -17,66 +17,73 @@ export function Skills() {
   const categories = ["All", ...skillCategories];
 
   const filtered =
-    active === "All" ? (skills ?? []) : (skills ?? []).filter((s) => s.category === active);
+    active === "All"
+      ? (skills ?? [])
+      : (skills ?? []).filter((s) => s.category === active);
 
   return (
-    <section id="skills" className="relative py-28 md:py-36 bg-muted/30">
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="relative py-24 md:py-32 bg-muted/40 border-y border-border/60"
+    >
       <div className="container-px mx-auto max-w-7xl">
         <SectionHeader
           index="02"
-          label="Skills"
+          label="Technical Skills"
           title={
-            <>
-              Tools I <span className="gradient-text italic">master</span> daily.
-            </>
+            <span id="skills-heading">
+              Technologies I use to <span className="accent-text">ship production apps</span>.
+            </span>
           }
-          description="A focused selection of technologies I use to build fast, scalable, and beautiful applications."
+          description="Grouped by layer so you can quickly verify fit across frontend interfaces, backend APIs, databases, and delivery workflows."
         />
 
         {categories.length > 1 && (
-          <div className="flex flex-wrap gap-2 mb-10">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActive(cat)}
-                className={cn(
-                  "relative font-mono text-xs uppercase tracking-wider px-4 py-2.5 rounded-full transition-colors duration-200",
-                  active === cat
-                    ? "text-ink-950"
-                    : "text-muted-foreground hover:text-foreground border border-border"
-                )}
-              >
-                {active === cat && (
-                  <motion.span
-                    layoutId="skill-tab"
-                    className="absolute inset-0 rounded-full bg-signal-500"
-                    transition={{ type: "spring", duration: 0.5 }}
-                  />
-                )}
-                <span className="relative z-10">{cat}</span>
-              </button>
-            ))}
+          <div
+            className="flex flex-wrap gap-2 mb-10"
+            role="group"
+            aria-label="Filter skills by category"
+          >
+            {categories.map((cat) => {
+              const isSelected = active === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setActive(cat)}
+                  aria-pressed={isSelected}
+                  className={cn(
+                    "relative rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    isSelected
+                      ? "text-primary-foreground"
+                      : "border border-border bg-card text-muted-foreground hover:border-brand-500/40 hover:text-foreground"
+                  )}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="skill-tab"
+                      className="absolute inset-0 rounded-lg bg-primary"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="relative z-10">{cat}</span>
+                </button>
+              );
+            })}
           </div>
         )}
 
         {filtered.length === 0 ? (
-          <p className="text-center text-muted-foreground py-16 font-mono text-sm">
-            No skills found.
+          <p className="py-12 text-center font-mono text-sm text-muted-foreground">
+            No skills found in this category.
           </p>
         ) : (
-          <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((skill) => (
-              <motion.div
-                key={skill.name}
-                layout
-                initial={{ opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-              >
-                <SkillCard skill={skill} />
-              </motion.div>
+              <SkillCard key={skill.id} skill={skill} />
             ))}
-          </motion.div>
+          </div>
         )}
       </div>
     </section>

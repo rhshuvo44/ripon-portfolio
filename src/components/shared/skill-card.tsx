@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Skill } from "@/types";
 import { skillIconMap } from "@/lib/skill-icons";
 
@@ -8,25 +7,25 @@ export function SkillCard({ skill }: { skill: Skill }) {
   const Icon = skillIconMap[skill.icon];
 
   return (
-    <div className="group rounded-2xl border border-border bg-card/50 p-6 transition-all duration-300 hover:border-signal-500/40 hover:bg-card">
-      <div className="flex items-center justify-between mb-5">
+    <article className="surface-card group flex h-full flex-col p-6 transition-colors duration-200 hover:border-brand-500/40">
+      <div className="flex items-start justify-between gap-3 mb-4">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-foreground transition-colors group-hover:text-signal-500">
-            {Icon && <Icon className="h-5 w-5" />}
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent text-brand-600 dark:text-brand-400">
+            {Icon && <Icon className="h-5 w-5" aria-hidden="true" />}
           </div>
-          <span className="font-display text-base">{skill.name}</span>
+          <h3 className="text-base font-semibold tracking-tight text-foreground">
+            {skill.name}
+          </h3>
         </div>
-        <span className="font-mono text-sm text-signal-500">{skill.level}%</span>
+        <span className="shrink-0 rounded-md bg-muted px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
+          {skill.category === "DevOps & Tools" ? "Tools" : skill.category}
+        </span>
       </div>
-      <div className="h-1.5 w-full rounded-full bg-muted overflow-hidden">
-        <motion.div
-          initial={{ width: 0 }}
-          whileInView={{ width: `${skill.level}%` }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-          className="h-full rounded-full bg-gradient-to-r from-signal-600 to-signal-400"
-        />
-      </div>
-    </div>
+      {skill.summary && (
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {skill.summary}
+        </p>
+      )}
+    </article>
   );
 }
